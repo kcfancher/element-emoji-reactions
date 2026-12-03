@@ -1,0 +1,29 @@
+{
+    "name": "element-emoji-reactions",
+    "private": true,
+    "version": "0.1.0",
+    "license": "Apache-2.0",
+    "description": "Element widget that shows everyone who reacted to a message, grouped by emoji, for using reactions as votes.",
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite",
+        "serve": "vite preview --port 5175 --strictPort --host 127.0.0.1",
+        "lint:types": "tsc --noEmit",
+        "test": "vitest run"
+    },
+    "devDependencies": {
+        "@types/react": "^19.0.0",
+        "@types/react-dom": "^19.0.0",
+        "@vitejs/plugin-react": "^6.1.1",
+        "happy-dom": "^20.0.0",
+        "typescript": "^5.9.0",
+        "vite": "^8.2.0",
+        "vitest": "^4.0.0"
+    },
+    "dependencies": {
+        "matrix-widget-api": "^1.19.0",
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0"
+    }
+}

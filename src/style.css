@@ -1,0 +1,297 @@
+/* Standalone page, so it defines its own tokens matching Element's palette. */
+:root {
+    color-scheme: light dark;
+    --bg: light-dark(#ffffff, #15191e);
+    --bg-subtle: light-dark(#f4f6fa, #1f252c);
+    --border: light-dark(#e1e6ec, #3a424c);
+    --text: light-dark(#1b1d22, #eef1f4);
+    --text-secondary: light-dark(#6b7280, #a9b2bc);
+    --accent: light-dark(#007a61, #0dbd8b);
+    --accent-bg: light-dark(#e3fbf1, #123d32);
+    --critical: light-dark(#d41a1a, #ff8a8a);
+    --focus: #0086e6;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+
+/* Follow Element's theme when set via data-theme on <html>; otherwise follow the OS. */
+:root[data-theme="light"] {
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    font: 14px/1.4 var(--font);
+    color: var(--text);
+    background: var(--bg);
+}
+
+#root {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    gap: 10px;
+    overflow: hidden;
+}
+
+h1 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 0 0 auto;
+}
+
+.bar h1 {
+    flex: 1 1 auto;
+}
+
+.link {
+    all: unset;
+    white-space: nowrap;
+    cursor: pointer;
+    color: var(--accent);
+    font-weight: 500;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+.link:focus-visible,
+.message:focus-visible,
+.button:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+}
+
+.empty,
+.status,
+.notice {
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.status {
+    flex: 0 0 auto;
+}
+
+.error {
+    color: var(--critical);
+}
+
+.messages,
+.voters {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.message {
+    all: unset;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.message:hover {
+    background: var(--bg-subtle);
+}
+
+.meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.sender {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.preview {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.heading {
+    flex: 1 1 auto;
+}
+
+.subtitle {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* Reaction pills matching Element's style. */
+.pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 4px;
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 1px 6px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-subtle);
+    font-size: 12px;
+    line-height: 18px;
+}
+
+.pillCount {
+    color: var(--text-secondary);
+}
+
+.context {
+    margin: 0;
+    padding: 8px 10px;
+    background: var(--bg-subtle);
+    border-radius: 8px;
+    font-size: 13px;
+    flex: 0 0 auto;
+}
+
+.context .preview {
+    display: block;
+    color: var(--text-secondary);
+}
+
+/* Voter groups, one heading per emoji. */
+.group + .group {
+    margin-top: 12px;
+}
+
+.groupHeading {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 4px 0;
+    font-size: 15px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+}
+
+.groupCount {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.voter {
+    display: flex;
+    flex-direction: column;
+    padding: 5px 0 5px 4px;
+}
+
+.threadLink {
+    flex: 0 0 auto;
+    align-self: flex-start;
+    font-size: 12px;
+}
+
+/* Align with the message above and enlarge the click target. */
+.messages .threadLink {
+    padding: 4px 10px;
+    margin: -4px 0 4px;
+}
+
+.name {
+    font-weight: 500;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.userId {
+    font-size: 12px;
+    color: var(--text-secondary);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    flex: 0 0 auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+}
+
+.button {
+    all: unset;
+    box-sizing: border-box;
+    cursor: pointer;
+    padding: 4px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    font-weight: 500;
+}
+
+.button:hover {
+    background: var(--bg-subtle);
+}
+
+.copyStatus {
+    margin-right: auto;
+    align-self: center;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.copyStatus.error {
+    color: var(--critical);
+}
+
+.button:disabled {
+    cursor: default;
+    opacity: 0.6;
+}
+
+/* Shared scroll container for the message list, thread, and voter list. */
+.scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.scroll > .status,
+.scroll > .empty {
+    padding: 4px 10px;
+}
